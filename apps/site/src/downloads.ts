@@ -57,7 +57,7 @@ export const BROWSERS: BrowserDownload[] = [
   {
     id: 'firefox',
     name: 'Firefox',
-    store: null,
+    store: 'https://addons.mozilla.org/firefox/addon/punyguard/',
     file: 'firefox.xpi',
     hint: 'Firefox 140 or newer',
     icon: siFirefoxbrowser,
@@ -80,7 +80,7 @@ export function browserIcon(b: BrowserDownload, cls = 'size-7') {
 export function downloadsSection() {
   return `<section id="get" class="mt-24 scroll-mt-8" aria-labelledby="get-title">
     <h2 id="get-title" class="text-2xl font-extrabold tracking-tight md:text-3xl">Get the extension</h2>
-    <p class="mt-2 max-w-2xl text-sm text-[var(--muted)]">Store listings are coming. Until then, each button opens the latest release, which has a package for your browser.</p>
+    <p class="mt-2 max-w-2xl text-sm text-[var(--muted)]">Firefox installs from Mozilla's add-on store. The other buttons open the latest release, which has a package for your browser.</p>
     <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
       ${BROWSERS.map(
         (b) => `<li>
