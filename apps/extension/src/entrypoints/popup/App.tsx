@@ -60,6 +60,10 @@ export default function App() {
     await browser.runtime.sendMessage({ type: 'TOGGLE_ENABLED', enabled });
   }
 
+  async function toggleHighlight(highlightEnabled: boolean) {
+    setSettings(await saveSettings({ highlightEnabled }));
+  }
+
   async function cycleTheme() {
     if (!settings) return;
     const theme = THEME_ORDER[(THEME_ORDER.indexOf(settings.theme) + 1) % THEME_ORDER.length];
@@ -120,7 +124,8 @@ export default function App() {
         {tab === 'page' ? (
           <PageTab
             loading={loading}
-            enabled={settings?.enabled ?? true}
+            settings={settings}
+            onToggleHighlight={(v) => void toggleHighlight(v)}
             result={result}
             visible={visible}
             onInspect={(d) => {
@@ -208,25 +213,27 @@ function TabBtn({
 
 function PageTab({
   loading,
-  enabled,
+  settings,
+  onToggleHighlight,
   result,
   visible,
   onInspect,
 }: {
   loading: boolean;
-  enabled: boolean;
+  settings: PunyGuardSettings | null;
+  onToggleHighlight: (highlightEnabled: boolean) => void;
   result: ScanResult | null;
   visible: ScanResult['threats'];
   onInspect: (domain: string) => void;
 }) {
-  if (loading) {
+  if (loading || !settings) {
     return (
       <div className="flex h-40 items-center justify-center text-sm text-muted-foreground">
         Scanning…
       </div>
     );
   }
-  if (!enabled) {
+  if (!settings.enabled) {
     return (
       <div className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
         Protection is off. Enable the toggle to scan pages for lookalike and phishing domains.
@@ -246,6 +253,24 @@ function PageTab({
           {result.durationMs.toFixed(1)} ms · local-only
         </p>
       )}
+
+      <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2">
+        <label
+          htmlFor="highlight-finds"
+          className="flex flex-1 cursor-pointer items-center gap-2 text-xs font-medium"
+        >
+          <span
+            className="size-3.5 rounded border border-border"
+            style={{ backgroundColor: settings.highlightColor }}
+          />
+          Highlight finds on the page
+        </label>
+        <Switch
+          id="highlight-finds"
+          checked={settings.highlightEnabled}
+          onCheckedChange={onToggleHighlight}
+        />
+      </div>
 
       <div className="flex items-center justify-between">
         <h2 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">

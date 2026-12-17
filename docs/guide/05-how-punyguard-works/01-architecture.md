@@ -77,7 +77,7 @@ The background script receives the list, scores each unique hostname with `analy
 
 ### The popup and the inspector
 
-The popup asks the background for the current tab's result and lists the hostnames (safe ones only if **Show safe domains** is on). Each entry shows its level, first reason, and score; clicking it opens the **Inspect** tab with that hostname. The inspector shows the IDN conversion, the per-character table, and the details covered in [5.3](03-character-inspector.md). The same inspector is available full-page in the extension (analyzer) and on the website.
+The popup asks the background for the current tab's result and lists the hostnames (safe ones only if **Show safe domains** is on). Each entry shows its level, first reason, and score; clicking it opens the **Inspect** tab with that hostname. The **Highlight finds on the page** switch above the list changes the same setting as the settings page. The inspector shows the IDN conversion, the per-character table, and the details covered in [5.3](03-character-inspector.md). The same inspector is available full-page in the extension (analyzer) and on the website.
 
 ## Settings
 
