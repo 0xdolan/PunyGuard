@@ -63,7 +63,9 @@ Plus a [glossary](docs/guide/glossary.md) and [examples](docs/examples/README.md
 
 ## Install
 
-PunyGuard is not in the browser stores yet. Until it is, install a release build. You can also start from the [project site](https://0xdolan.github.io/PunyGuard/#get), which has a button per browser.
+**Firefox 140+:** install PunyGuard from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/punyguard/). Firefox then keeps it up to date.
+
+**Other browsers:** install a release build. You can also start from the [project site](https://0xdolan.github.io/PunyGuard/#get), which has a button per browser.
 
 1. Open the [latest release](https://github.com/0xdolan/PunyGuard/releases/latest) and download the file for your browser:
 
