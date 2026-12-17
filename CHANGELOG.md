@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-16
+
+### Changed
+
+- The **Highlight finds on the page** switch is now in the popup too, so you can turn highlighting on or off without opening the settings. It is on by default
+
 ## [0.3.0] - 2026-12-16
 
 ### Added
@@ -104,7 +110,8 @@ First public release.
 - Minified script text such as `t.substr(0,e)+"…"}function` is no longer reported as a hostname
 - Lookalike domains inside JavaScript strings are extracted without surrounding quotes
 
-[Unreleased]: https://github.com/0xdolan/PunyGuard/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/0xdolan/PunyGuard/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/0xdolan/PunyGuard/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/0xdolan/PunyGuard/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/0xdolan/PunyGuard/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/0xdolan/PunyGuard/compare/v0.1.1...v0.2.0

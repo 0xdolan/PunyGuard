@@ -3,7 +3,7 @@
 **Local-first protection against IDN homograph attacks, lookalike domains, and phishing script spoofing.**
 
 [![CI](https://github.com/0xdolan/PunyGuard/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/0xdolan/PunyGuard/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.3.0-FF1A1A)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.1-FF1A1A)](CHANGELOG.md)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Site](https://img.shields.io/badge/site-GitHub%20Pages-111111)](https://0xdolan.github.io/PunyGuard/)
 
@@ -33,7 +33,7 @@ Attackers register domains that look identical to brands you trust by swapping L
 - Search characters by name, `U+`, hex, decimal, block, or script; copy list to clipboard
 - Extension **analyzer** tab + GitHub Pages inspector (`#/inspect`)
 - Live page recon + toolbar threat badge (green / amber / red)
-- **Highlights the finds on the page**, in a color you choose with a picker and a live preview
+- **Highlights the finds on the page**, in a color you choose with a picker and a live preview; switch it on or off from the popup
 - Tells domains from prose: names in text must end in a real top-level domain and be valid hostnames, so a missing space after a full stop is not a "domain" in any language
 - Popup with page results and an Inspect tab, plus a settings page (on/off, badge, highlight, iframe scanning, theme)
 - Light and dark themes
