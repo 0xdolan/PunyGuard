@@ -7,6 +7,10 @@ import { siBrave, siFirefoxbrowser, siGooglechrome, siSafari } from 'simple-icon
  */
 export const RELEASES_URL = 'https://github.com/0xdolan/PunyGuard/releases/latest';
 
+/** Also installs in Brave, Opera, and Vivaldi. */
+const CHROME_STORE_URL =
+  'https://chromewebstore.google.com/detail/punyguard/ogdklgdadkdlglhedclokoeklafecgpp';
+
 export interface BrowserDownload {
   id: string;
   name: string;
@@ -33,7 +37,7 @@ export const BROWSERS: BrowserDownload[] = [
   {
     id: 'chrome',
     name: 'Chrome',
-    store: null,
+    store: CHROME_STORE_URL,
     file: 'chrome.zip',
     hint: 'Load unpacked',
     icon: siGooglechrome,
@@ -49,7 +53,7 @@ export const BROWSERS: BrowserDownload[] = [
   {
     id: 'brave',
     name: 'Brave',
-    store: null,
+    store: CHROME_STORE_URL,
     file: 'chrome.zip',
     hint: 'Uses the Chrome build',
     icon: siBrave,
@@ -80,7 +84,7 @@ export function browserIcon(b: BrowserDownload, cls = 'size-7') {
 export function downloadsSection() {
   return `<section id="get" class="mt-24 scroll-mt-8" aria-labelledby="get-title">
     <h2 id="get-title" class="text-2xl font-extrabold tracking-tight md:text-3xl">Get the extension</h2>
-    <p class="mt-2 max-w-2xl text-sm text-[var(--muted)]">Firefox installs from Mozilla's add-on store. The other buttons open the latest release, which has a package for your browser.</p>
+    <p class="mt-2 max-w-2xl text-sm text-[var(--muted)]">Chrome, Brave, and Firefox install from their store. The Edge and Safari buttons open the latest release, which has a package for each.</p>
     <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
       ${BROWSERS.map(
         (b) => `<li>
@@ -94,6 +98,6 @@ export function downloadsSection() {
       </li>`,
       ).join('')}
     </ul>
-    <p class="mt-3 text-xs text-[var(--muted)]">Opera and Vivaldi use the Chrome package. See the <a class="text-white hover:underline" href="https://github.com/0xdolan/PunyGuard#install" target="_blank" rel="noreferrer">install guide</a> for step-by-step instructions.</p>
+    <p class="mt-3 text-xs text-[var(--muted)]">Opera and Vivaldi install from the <a class="text-white hover:underline" href="${CHROME_STORE_URL}" target="_blank" rel="noreferrer">Chrome Web Store</a>. See the <a class="text-white hover:underline" href="https://github.com/0xdolan/PunyGuard#install" target="_blank" rel="noreferrer">install guide</a> for step-by-step instructions.</p>
   </section>`;
 }
