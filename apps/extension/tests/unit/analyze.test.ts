@@ -39,6 +39,13 @@ describe('analyzeHostname', () => {
     expect(t!.level).not.toBe('safe');
   });
 
+  it('does not rate a native-script domain as danger because its TLD is an IDN too', () => {
+    expect(analyzeHostname('\u0645\u062b\u0627\u0644.\u0627\u06cc\u0631\u0627\u0646')?.level).toBe(
+      'watch',
+    );
+    expect(analyzeHostname('аррӏе.com')?.level).toBe('danger');
+  });
+
   it('finishes a multi-host scan quickly', () => {
     const hosts = [
       'example.com',
@@ -149,20 +156,18 @@ describe('domain utils', () => {
     expect(extractHostnamesFromHtml(html)).toEqual([]);
   });
 
-  it('still extracts bare IDN mentions from script and text', () => {
-    const html = `<script>var u="раypal.com";</script><p>Visit xn--pple-43d.com today.</p>`;
+  it('extracts IDN URLs from scripts and text, but not bare names in code', () => {
+    const html = `<script>var u="https://раypal.com/login",v={"w":"https:\\/\\/gооgle.com\\/"},x="nаme.com"</script><p>Visit https://xn--pple-43d.com today.</p>`;
     const hosts = extractHostnamesFromHtml(html);
-    expect(hosts).toContain('раypal.com');
-    expect(hosts).toContain('xn--pple-43d.com');
-  });
-
-  it('extracts an IDN at the very start of the input', () => {
-    expect(extractHostnamesFromHtml('раypal.com is fake')).toContain('раypal.com');
+    expect(hosts).toEqual(expect.arrayContaining(['раypal.com', 'gооgle.com', 'xn--pple-43d.com']));
+    expect(hosts).toHaveLength(3);
   });
 
   it('avoids regex lookbehind, which Safari 15.4 to 16.3 cannot parse', () => {
-    const src = readFileSync(resolve(__dirname, '../../../../packages/core/src/domain.ts'), 'utf8');
-    expect(src).not.toMatch(/\(\?<[!=]/);
+    for (const file of ['domain.ts', 'find.ts']) {
+      const src = readFileSync(resolve(__dirname, '../../../../packages/core/src', file), 'utf8');
+      expect(src).not.toMatch(/\(\?<[!=]/);
+    }
   });
 
   it('rejects strings that are not hostname-shaped', () => {

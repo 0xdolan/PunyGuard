@@ -1,6 +1,6 @@
 {
   "name": "@punyguard/extension",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "PunyGuard browser extension: local IDN homograph & phishing lookalike detection",
@@ -37,6 +37,7 @@
     "lucide-react": "^1.61.0",
     "punycode": "^2.3.1",
     "react": "^19.1.0",
+    "react-colorful": "^5.9.0",
     "react-dom": "^19.1.0",
     "tailwind-merge": "^3.7.0",
     "unicode-properties": "^2.0.1"

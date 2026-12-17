@@ -1,6 +1,7 @@
 /**
  * Right-to-left subdomain deconstruction for TLD / SLD / label analysis.
  */
+import { findDomains } from './find';
 
 const MULTI_PART_TLDS = new Set([
   'co.uk',
@@ -112,7 +113,7 @@ export function deconstructDomain(hostname: string): DomainParts | null {
   };
 }
 
-/** Extract hostnames from HTML / page text (anchors, scripts, iframes, plain URLs). */
+/** Extract hostnames from the URLs in raw HTML (attributes, scripts, plain text). */
 export function extractHostnamesFromHtml(html: string): string[] {
   const found = new Set<string>();
 
@@ -135,19 +136,9 @@ export function extractHostnamesFromHtml(html: string): string[] {
     found.add(m[1]!.toLowerCase());
   }
 
-  // Bare IDN / xn-- mentions in text. Only non-ASCII or Punycode candidates count:
-  // dotted ASCII in scripts (`t.substr`, `window.location`) is code, not a host.
-  // The leading boundary is consumed rather than a lookbehind, which Safari < 16.4 rejects.
-  const idnRe = new RegExp(
-    `(?:^|[^\\p{L}\\p{M}\\p{N}\\p{Cf}_.-])((?:${LABEL_SRC}\\.)+${LABEL_SRC})`,
-    'gu',
-  );
-  while ((m = idnRe.exec(html)) !== null) {
-    const candidate = m[1]!;
-    if (!/[^\x00-\x7f]|xn--/i.test(candidate)) continue;
-    const normalized = normalizeHostname(candidate);
-    if (normalized) found.add(normalized);
-  }
+  // Internationalized hosts in URLs anywhere, including scripts. Names without a scheme are
+  // only looked for in rendered text (findDomains): in markup, dotted words are mostly code.
+  findDomains(html, { urlsOnly: true }).forEach((d) => found.add(d.host));
 
   return [...found];
 }

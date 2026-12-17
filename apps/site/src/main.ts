@@ -54,10 +54,13 @@ function homePage() {
         </div>
       </section>
 
-      <section class="mt-24 grid gap-4 md:grid-cols-3">
+      <section class="mt-24 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         ${card('Homograph radar', 'Confusable glyphs mapped to ASCII skeletons: Cyrillic, Greek, fullwidth, and more.')}
+        ${card('Highlights on the page', 'Internationalized domain names are colored where they appear, in links and in text. Pick the color and preview it first.')}
+        ${card('Domains, not sentences', 'Names in text must have a real top-level domain and be valid hostnames, so a missing space after a full stop is not an alert.')}
         ${card('Character forensics', 'U+, formal name, block, script, category, hex/dec, HTML/JS/URL escapes, invisible flags.')}
         ${card('Search everything', 'Filter by glyph, name, U+XXXX, hex, decimal, block, or script, then copy the list.')}
+        ${card('Private by design', 'Every check runs on your device: no network requests, accounts, or analytics.')}
       </section>
 
       ${downloadsSection()}

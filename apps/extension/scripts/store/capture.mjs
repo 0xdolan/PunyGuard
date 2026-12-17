@@ -60,5 +60,14 @@ await options.goto(`${base}/options.html`);
 await options.waitForTimeout(800);
 await options.screenshot({ path: `${out}/settings.png`, fullPage: true });
 
+// Highlighted page, and the color picker with its preview.
+await demo.setViewportSize({ width: 560, height: 300 });
+await demo.screenshot({ path: `${out}/highlight-page.png` });
+await options.getByRole('button', { name: /Highlight color/ }).click();
+await options.waitForTimeout(400);
+await options
+  .locator('div:has(> #highlight-color-panel)')
+  .screenshot({ path: `${out}/highlight-picker.png` });
+
 await ctx.close();
 console.log('captured');

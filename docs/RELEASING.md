@@ -59,9 +59,10 @@ Prereleases use `x.y.z-beta.N` (or `-rc.N`). Stores only accept dotted numbers, 
 
 1. Branch `release/x.y.z` from `develop` (or `hotfix/x.y.z` from `main`).
 2. Make sure `CHANGELOG.md` → `## [Unreleased]` lists everything user-facing.
-3. Bump and verify:
+3. Refresh the bundled top-level domain list, bump, and verify:
 
    ```bash
+   node scripts/update-tlds.mjs   # newest list from IANA, used to recognize domains in text
    pnpm version:bump minor        # or patch | major | 1.2.0-beta.1
    pnpm format
    pnpm verify                    # same checks as GitHub CI, plus all store zips and the site

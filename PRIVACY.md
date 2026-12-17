@@ -2,7 +2,7 @@
 
 **PunyGuard** browser extension and website (https://0xdolan.github.io/PunyGuard/)
 
-Effective date: October 24, 2026
+Effective date: December 16, 2026
 
 ## Summary
 
@@ -14,16 +14,16 @@ To warn you about lookalike domains, the extension reads, on the pages you visit
 
 - the page's own hostname,
 - the hostnames in links, scripts, frames, forms, and images on the page, and
-- the first part of the page's HTML, to find domain names mentioned in text.
+- the page's text and the first part of its HTML, to find domain names mentioned there.
 
-These hostnames are analyzed in memory by code inside the extension. Page content, URLs, and results are never sent anywhere.
+These hostnames are analyzed in memory by code inside the extension. If highlighting is on, the extension colors the domain names it found on the page, in your browser only. Page content, URLs, and results are never sent anywhere.
 
 ## What the extension stores
 
-| Data                                                                     | Where                                                                                          | How long                                                       |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Your settings (on/off, theme, badge, iframe scanning, show safe domains) | The browser's extension storage (`storage.sync`, or `storage.local` where sync is unavailable) | Until you change them or uninstall                             |
-| Scan results for open tabs                                               | The browser's session storage (`storage.session`)                                              | Cleared when you navigate, close the tab, or close the browser |
+| Data                                                                                              | Where                                                                                          | How long                                                       |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Your settings (on/off, theme, badge, highlight and its color, iframe scanning, show safe domains) | The browser's extension storage (`storage.sync`, or `storage.local` where sync is unavailable) | Until you change them or uninstall                             |
+| Scan results for open tabs                                                                        | The browser's session storage (`storage.session`)                                              | Cleared when you navigate, close the tab, or close the browser |
 
 If you have turned on your browser's own sync feature (for example Chrome Sync or Firefox Sync), your browser may sync the settings above between your devices. That sync is provided and governed by your browser vendor, not by PunyGuard. Scan results are never synced.
 

@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16
+
+### Added
+
+- PunyGuard now highlights the internationalized domain names it finds on the page you are viewing, both links and names written in text. Turn it on or off with **Highlight finds on the page** in the settings
+- A color picker for the highlight, with presets, a hex field, and a sample page in light and dark that shows the color before you apply it
+
+### Changed
+
+- A name in page text must end in a real top-level domain (from IANA's list, bundled with the extension) and be a hostname the browser accepts before it is reported
+- Names inside a page's scripts are reported only when they are part of a URL; text that a script adds to the page is still checked
+- A real internationalized ending such as `.ایران` or `.рф` no longer raises a domain's score by itself
+
+### Fixed
+
+- Sentences without a space after the full stop, in any script and direction, were counted as domains, and so were phonetic spellings such as `ˈoʊ.pən`, file names, and code
+- Domain names in the text of long pages were missed after the first 250,000 characters of HTML
+
 ## [0.2.1] - 2026-10-24
 
 ### Added
@@ -86,7 +104,8 @@ First public release.
 - Minified script text such as `t.substr(0,e)+"…"}function` is no longer reported as a hostname
 - Lookalike domains inside JavaScript strings are extracted without surrounding quotes
 
-[Unreleased]: https://github.com/0xdolan/PunyGuard/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/0xdolan/PunyGuard/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/0xdolan/PunyGuard/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/0xdolan/PunyGuard/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/0xdolan/PunyGuard/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/0xdolan/PunyGuard/compare/v0.1.0...v0.1.1

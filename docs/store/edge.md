@@ -27,7 +27,7 @@ Register at https://partner.microsoft.com/dashboard/microsoftedge (free, Microso
    | Description       | The long description from [README.md](README.md#shared-text) (Edge requires at least 250 characters) |
    | Extension logo    | `assets/store/icons/icon-300.png` (300x300)                                                          |
    | Small promo tile  | `assets/store/promo/chrome-promo-small-440x280.png`                                                  |
-   | Screenshots       | The four `assets/store/screenshots/chrome-1280x800-*.png`                                            |
+   | Screenshots       | The five `assets/store/screenshots/chrome-1280x800-*.png`                                            |
    | Short description | The short description from README.md                                                                 |
 
 5. **Submit**, with the reviewer notes from [chrome.md](chrome.md#reviewer-notes-optional-field) in **Notes for certification**. Review usually takes up to 7 business days.

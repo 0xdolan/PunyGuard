@@ -28,7 +28,7 @@ Sign in at https://addons.mozilla.org/developers/ with a Mozilla account (free).
    | Privacy policy | Paste the text of [PRIVACY.md](../../PRIVACY.md) (AMO stores the policy text, not a link) |
 
 5. Submit. Automated review usually signs the add-on within minutes to hours; a human review may follow.
-6. After it is listed, add screenshots (the four `chrome-1280x800-*.png` work well) and the icon on the listing's **Edit Product Page**.
+6. After it is listed, add screenshots (the five `chrome-1280x800-*.png` work well) and the icon on the listing's **Edit Product Page**.
 
 Already handled in the manifest: the add-on ID `punyguard@0xdolan` and `data_collection_permissions: none`, which Firefox 140+ requires for new add-ons.
 

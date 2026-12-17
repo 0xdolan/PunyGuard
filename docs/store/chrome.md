@@ -18,7 +18,7 @@ Covers Chrome, Brave, Opera, and Vivaldi (they install from the Chrome Web Store
    | Category                | Privacy & Security                                           |
    | Language                | English                                                      |
    | Store icon              | `assets/store/icons/icon-128.png`                            |
-   | Screenshots             | The four `assets/store/screenshots/chrome-1280x800-*.png`    |
+   | Screenshots             | The five `assets/store/screenshots/chrome-1280x800-*.png`    |
    | Small promo tile        | `assets/store/promo/chrome-promo-small-440x280.png`          |
    | Marquee promo tile      | `assets/store/promo/chrome-promo-marquee-1400x560.png`       |
    | Official URL / Homepage | https://0xdolan.github.io/PunyGuard/                         |
@@ -42,7 +42,7 @@ Covers Chrome, Brave, Opera, and Vivaldi (they install from the Chrome Web Store
 
 ## Reviewer notes (optional field)
 
-> PunyGuard checks the hostnames on the current page for lookalike domains. To see it work, open any page that links to xn--mzn-5cdb9f.com (it displays as "amazon.com" with Cyrillic letters): the toolbar badge turns red and the popup lists it. All analysis is local; the extension makes no network requests.
+> PunyGuard checks the hostnames on the current page for lookalike domains. To see it work, open any page that links to xn--mzn-5cdb9f.com (it displays as "amazon.com" with Cyrillic letters): the toolbar badge turns red, the popup lists it, and the link is highlighted on the page. All analysis is local; the extension makes no network requests.
 
 ## After approval
 

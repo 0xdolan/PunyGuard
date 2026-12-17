@@ -36,7 +36,7 @@ Safari extensions ship inside a small macOS app. Shared text and assets are in [
 
    | Field            | Value                                                                     |
    | ---------------- | ------------------------------------------------------------------------- |
-   | Screenshots      | The four `assets/store/screenshots/apple-2880x1800-*.png`                 |
+   | Screenshots      | The five `assets/store/screenshots/apple-2880x1800-*.png`                 |
    | Promotional text | Spot lookalike domains before you click. Every check runs on your Mac.    |
    | Description      | The long description from [README.md](README.md#shared-text)              |
    | Keywords         | phishing,homograph,punycode,IDN,lookalike,unicode,security,privacy,domain |
@@ -46,7 +46,7 @@ Safari extensions ship inside a small macOS app. Shared text and assets are in [
 
 6. **App Review Information** notes:
 
-   > PunyGuard is a Safari web extension. After launching the app, open Safari → Settings → Extensions and enable PunyGuard, then allow it on all websites. Visit any page that links to xn--mzn-5cdb9f.com (displays as "amazon.com" with Cyrillic letters): the toolbar button shows a red count and its popup lists the domain. The extension makes no network requests and collects no data. No sign-in is required.
+   > PunyGuard is a Safari web extension. After launching the app, open Safari → Settings → Extensions and enable PunyGuard, then allow it on all websites. Visit any page that links to xn--mzn-5cdb9f.com (displays as "amazon.com" with Cyrillic letters): the toolbar button shows a red count, its popup lists the domain, and the link is highlighted on the page. The extension makes no network requests and collects no data. No sign-in is required.
 
 ## Upload and submit
 
