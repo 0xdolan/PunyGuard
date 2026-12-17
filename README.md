@@ -3,7 +3,7 @@
 **Local-first protection against IDN homograph attacks, lookalike domains, and phishing script spoofing.**
 
 [![CI](https://github.com/0xdolan/PunyGuard/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/0xdolan/PunyGuard/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.2.1-FF1A1A)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-FF1A1A)](CHANGELOG.md)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Site](https://img.shields.io/badge/site-GitHub%20Pages-111111)](https://0xdolan.github.io/PunyGuard/)
 
@@ -33,7 +33,9 @@ Attackers register domains that look identical to brands you trust by swapping L
 - Search characters by name, `U+`, hex, decimal, block, or script; copy list to clipboard
 - Extension **analyzer** tab + GitHub Pages inspector (`#/inspect`)
 - Live page recon + toolbar threat badge (green / amber / red)
-- Popup with page results and an Inspect tab, plus a settings page (on/off, badge, iframe scanning, theme)
+- **Highlights the finds on the page**, in a color you choose with a picker and a live preview
+- Tells domains from prose: names in text must end in a real top-level domain and be valid hostnames, so a missing space after a full stop is not a "domain" in any language
+- Popup with page results and an Inspect tab, plus a settings page (on/off, badge, highlight, iframe scanning, theme)
 - Light and dark themes
 - GPL-3.0 open source
 
@@ -44,6 +46,8 @@ Attackers register domains that look identical to brands you trust by swapping L
 | [![The popup flags four lookalike domains on a page in red](assets/store/screenshots/chrome-1280x800-01-page-scan.png)](assets/store/screenshots/chrome-1280x800-01-page-scan.png)                         | [![The inspector shows that xn--mzn-5cdb9f.com displays as amazon.com with three Cyrillic letters](assets/store/screenshots/chrome-1280x800-02-inspect.png)](assets/store/screenshots/chrome-1280x800-02-inspect.png) |
 | **Unicode analyzer**                                                                                                                                                                                       | **Private by design**                                                                                                                                                                                                 |
 | [![The analyzer shows the Unicode and ASCII forms of a domain and why it was flagged](assets/store/screenshots/chrome-1280x800-03-analyzer.png)](assets/store/screenshots/chrome-1280x800-03-analyzer.png) | [![The settings page; all checks run on your device](assets/store/screenshots/chrome-1280x800-04-private.png)](assets/store/screenshots/chrome-1280x800-04-private.png)                                               |
+
+[![Lookalike domains highlighted on a page, and the color picker with its preview](assets/store/screenshots/chrome-1280x800-05-highlight.png)](assets/store/screenshots/chrome-1280x800-05-highlight.png)
 
 ## Learn: the PunyGuard guide
 
@@ -78,11 +82,11 @@ Prefer to build it yourself? See [Develop](#develop).
 
 Every check runs locally. PunyGuard makes no network requests during analysis and collects no data (the Firefox manifest declares `data_collection_permissions: none`).
 
-| Permission                 | Why it is needed                                                     |
-| -------------------------- | -------------------------------------------------------------------- |
-| `<all_urls>` (host access) | Read the hostnames of links, scripts, and iframes on pages you visit |
-| `tabs`                     | Know which page the popup and toolbar badge belong to                |
-| `storage`                  | Save your settings and the current tab's scan results                |
+| Permission                 | Why it is needed                                                                                    |
+| -------------------------- | --------------------------------------------------------------------------------------------------- |
+| `<all_urls>` (host access) | Read the hostnames in links, scripts, iframes, and text on pages you visit, and highlight the finds |
+| `tabs`                     | Know which page the popup and toolbar badge belong to                                               |
+| `storage`                  | Save your settings and the current tab's scan results                                               |
 
 Full policy: [PRIVACY.md](PRIVACY.md).
 
@@ -139,7 +143,7 @@ packages/
 assets/brand/     Brand mark source files
 assets/store/     Store screenshots, promo tiles, and icons
 docs/             Unicode security guide, examples, store listing kit, maintainer docs
-scripts/          Version, changelog, and dash checks
+scripts/          Version, changelog, and dash checks; top-level domain list update
 .github/          CI/CD & Pages workflows
 ```
 

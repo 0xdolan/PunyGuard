@@ -9,6 +9,26 @@ raw input ──► normalize ──► split labels ──► IDNA convert ─�
 "HTTPS://Xn--Mzn-5cdb9f.com:443/x"                                                                   "danger"
 ```
 
+## Before scoring: is it a domain at all?
+
+A link or a URL always names a host, so its hostname goes straight to step 1. Text is different: `word.word` is often just a sentence with no space after the full stop. `findDomains` in [find.ts](../../../packages/core/src/find.ts) reports a name from text only when it passes all of these:
+
+1. **It contains non-ASCII letters or an `xn--` label.** Plain ASCII names cannot be homographs.
+2. **It ends in a top-level domain that exists.** The list comes from [IANA's root zone](https://data.iana.org/TLD/tlds-alpha-by-domain.txt) and ships with the extension; nothing is downloaded while you browse.
+3. **The browser accepts it as a hostname.** The built-in URL parser applies the IDNA rules, including the right-to-left rules of RFC 5893, and the DNS length limits.
+4. **It does not read as prose, notation, or code.** Examples are phonetic symbols, a capitalized word that starts the next sentence, a function call, and endings that are usually a file extension or an everyday word (`.md`, `.et`). Right-to-left and other non-Latin endings that are ordinary words (`ایران`, `みんな`) need more evidence: `https://`, `www.`, an email address, or a path.
+
+| Text                        | Result       | Why                                                                |
+| --------------------------- | ------------ | ------------------------------------------------------------------ |
+| `ˈoʊ.pən`                   | ignored      | `pən` is not a top-level domain                                    |
+| `سلام.روشی`                 | ignored      | `روشی` is not a top-level domain                                   |
+| `رفتم.ایران`                | ignored      | `ایران` exists, but it is also a word, and nothing else says "URL" |
+| `Montréal.In 2020`          | ignored      | a new sentence                                                     |
+| `pay at раypal.com.Then go` | `раypal.com` | the next sentence is cut off                                       |
+| `به سایت مثال.com بروید`    | `مثال.com`   | a valid name with a real ending                                    |
+
+Rule 4 prefers missing an unusual bare name over crying wolf. It never applies to links or URLs, which is how people actually reach a site.
+
 ## Step 1: normalize the hostname
 
 `normalizeHostname` in [domain.ts](../../../packages/core/src/domain.ts):
@@ -46,7 +66,7 @@ The mapping step means some inputs change before scoring: `ｇｏｏｇｌｅ.co
 
 ## Step 4: score each label
 
-Every label of the Unicode hostname is scored on its own by `scoreLabel`, and the label scores are added.
+Every label of the Unicode hostname is scored on its own by `scoreLabel`, and the label scores are added. The last label is skipped when it is a real internationalized top-level domain (`.ایران`, `.рф`): such endings are assigned by IANA, so they are no sign of a lookalike.
 
 ### 4a. Skeleton and homoglyph count
 
@@ -101,16 +121,17 @@ The score is capped at 100, then:
 
 ## Worked examples (real engine output)
 
-| Input                | Unicode form | A-label              | Level  | Score | Why                                                    |
-| -------------------- | ------------ | -------------------- | ------ | ----- | ------------------------------------------------------ |
-| `paypal.com`         | `paypal.com` | `paypal.com`         | safe   | 0     | No homograph indicators                                |
-| `xn--mzn-5cdb9f.com` | `аmаzоn.com` | `xn--mzn-5cdb9f.com` | danger | 100   | IDN, 3 homoglyphs, Latin + Cyrillic, skeleton `amazon` |
-| `pаypal.com`         | `pаypal.com` | `xn--pypal-4ve.com`  | danger | 98    | IDN, 1 homoglyph, Latin + Cyrillic, skeleton `paypal`  |
-| `gооgle.com`         | `gооgle.com` | `xn--ggle-55da.com`  | danger | 100   | IDN, 2 homoglyphs, Latin + Cyrillic, skeleton `google` |
-| `аррӏе.com`          | `аррӏе.com`  | `xn--80ak6aa92e.com` | danger | 75    | IDN, 4 homoglyphs, high non-ASCII density              |
-| `exa\u202emple.com`  | (invalid)    | (invalid)            | danger | 70    | IDNA validation failure, bidi control character        |
-| `münchen.de`         | `münchen.de` | `xn--mnchen-3ya.de`  | watch  | 25    | IDN only: a real German word, no lookalikes            |
-| `ｇｏｏｇｌｅ.com`   | `google.com` | `google.com`         | safe   | 0     | IDNA maps fullwidth to ASCII: it really is google.com  |
+| Input                | Unicode form | A-label                       | Level  | Score | Why                                                    |
+| -------------------- | ------------ | ----------------------------- | ------ | ----- | ------------------------------------------------------ |
+| `paypal.com`         | `paypal.com` | `paypal.com`                  | safe   | 0     | No homograph indicators                                |
+| `xn--mzn-5cdb9f.com` | `аmаzоn.com` | `xn--mzn-5cdb9f.com`          | danger | 100   | IDN, 3 homoglyphs, Latin + Cyrillic, skeleton `amazon` |
+| `pаypal.com`         | `pаypal.com` | `xn--pypal-4ve.com`           | danger | 98    | IDN, 1 homoglyph, Latin + Cyrillic, skeleton `paypal`  |
+| `gооgle.com`         | `gооgle.com` | `xn--ggle-55da.com`           | danger | 100   | IDN, 2 homoglyphs, Latin + Cyrillic, skeleton `google` |
+| `аррӏе.com`          | `аррӏе.com`  | `xn--80ak6aa92e.com`          | danger | 75    | IDN, 4 homoglyphs, high non-ASCII density              |
+| `exa\u202emple.com`  | (invalid)    | (invalid)                     | danger | 70    | IDNA validation failure, bidi control character        |
+| `münchen.de`         | `münchen.de` | `xn--mnchen-3ya.de`           | watch  | 25    | IDN only: a real German word, no lookalikes            |
+| `مثال.ایران`         | `مثال.ایران` | `xn--mgbh0fb.xn--mgba3a4f16a` | watch  | 35    | IDN, high non-ASCII density; the ending is not scored  |
+| `ｇｏｏｇｌｅ.com`   | `google.com` | `google.com`                  | safe   | 0     | IDNA maps fullwidth to ASCII: it really is google.com  |
 
 ### The first example, point by point
 
@@ -130,7 +151,7 @@ total 114, capped                     = 100  -> danger
 
 ### Reproduce it yourself
 
-The unit tests in [apps/extension/tests/unit/analyze.test.ts](../../../apps/extension/tests/unit/analyze.test.ts) exercise these paths. To print the output for your own inputs, bundle the engine and call it from Node:
+The unit tests in [apps/extension/tests/unit/analyze.test.ts](../../../apps/extension/tests/unit/analyze.test.ts) exercise these paths, and [find.test.ts](../../../apps/extension/tests/unit/find.test.ts) covers the text rules. To print the output for your own inputs, bundle the engine and call it from Node:
 
 ```bash
 pnpm dlx esbuild@0.25.12 packages/core/src/index.ts --bundle --platform=node --format=esm --outfile=/tmp/core.mjs

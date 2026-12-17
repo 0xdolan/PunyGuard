@@ -21,7 +21,7 @@ Everything needed to publish PunyGuard, with text ready to paste into each store
 | Promo tiles            | [assets/store/promo/](../../assets/store/promo/) (440x280 small, 1400x560 marquee)                        |
 | Icons                  | [assets/store/icons/](../../assets/store/icons/) (128, 300, 1024; transparent)                            |
 
-Screenshots, in order: page scan, inspector, analyzer, privacy and settings.
+Screenshots, in order: page scan, inspector, analyzer, privacy and settings, highlight.
 
 ## Shared text
 
@@ -41,6 +41,7 @@ Screenshots, in order: page scan, inspector, analyzer, privacy and settings.
 > • Scans every hostname on the page, including embedded links, scripts, and iframes
 > • Detects homoglyphs, mixed scripts (for example Latin + Cyrillic), invisible characters, and Punycode
 > • Shows a red, amber, or green badge with the number of risky domains
+> • Highlights the internationalized domain names it finds on the page, in a color you choose
 > • Explains each verdict: the Unicode form you see, the real ASCII form, and why it was flagged
 > • Unicode inspector: every character's U+ code point, official name, block, script, and escapes
 >
@@ -57,11 +58,11 @@ Screenshots, in order: page scan, inspector, analyzer, privacy and settings.
 
 The manifest requests `storage`, `tabs`, and host access to all sites. Nothing else.
 
-| Permission              | Justification                                                                                                                                                                                                      |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Host access (all sites) | PunyGuard must read the hostnames of the links, scripts, frames, and forms on whatever page the user visits in order to check them for lookalike domains. Pages are analyzed locally and nothing is sent anywhere. |
-| `tabs`                  | Associates each scan result and badge count with the correct tab and reads the tab's address to check the page's own domain.                                                                                       |
-| `storage`               | Saves the user's settings and keeps the current tabs' scan results so the popup can show them.                                                                                                                     |
+| Permission              | Justification                                                                                                                                                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Host access (all sites) | PunyGuard must read the hostnames in the links, scripts, frames, forms, and text of whatever page the user visits in order to check them for lookalike domains, and it highlights the ones it finds on that page. Pages are analyzed locally and nothing is sent anywhere. |
+| `tabs`                  | Associates each scan result and badge count with the correct tab and reads the tab's address to check the page's own domain.                                                                                                                                               |
+| `storage`               | Saves the user's settings and keeps the current tabs' scan results so the popup can show them.                                                                                                                                                                             |
 
 ## Regenerating the screenshots
 

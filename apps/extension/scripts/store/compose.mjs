@@ -27,6 +27,7 @@ p.sub { margin-top: 20px; font-size: 21px; line-height: 1.5; color: #b6bac3; fon
 .shot { border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.10); }
 .split { display: grid; grid-template-columns: 1fr 560px; gap: 56px; align-items: center; height: 100%; padding: 0 72px; }
 .split .shot { width: 560px; }
+.stack { display: grid; gap: 24px; }
 .wide { display: flex; flex-direction: column; height: 100%; padding: 52px 72px 0; }
 .wide h1 { font-size: 40px; margin-top: 18px; }
 .wide .shot { margin-top: 30px; width: 1136px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
@@ -69,6 +70,16 @@ const shots = [
       '<em>Private</em> by design',
       'No data leaves your browser: no accounts, no analytics, no network requests. Only two permissions plus access to the pages you visit.',
     ),
+  ],
+  [
+    '05-highlight',
+    `<div class="split"><div>
+      <div class="brand"><img src="file://${logo}">PunyGuard</div>
+      <h1>See the finds <em>on the page</em></h1>
+      <p class="sub">Internationalized domain names are highlighted where they appear. Pick your color and preview it first.</p>
+    </div><div class="stack">
+      <img class="shot" src="file://${raw}/highlight-page.png">
+      <img class="shot" src="file://${raw}/highlight-picker.png"></div></div>`,
   ],
 ];
 

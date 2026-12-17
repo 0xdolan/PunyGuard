@@ -74,7 +74,22 @@ Scripts are assigned by code point ranges for 12 families; everything else count
 
 ### 8. What the content script cannot see
 
-Hostnames are collected from DOM attributes and the first 250,000 characters of the HTML. Not covered: text inside images or canvas, closed shadow DOM, links built only when clicked, and anything past the HTML sample.
+Hostnames are collected from DOM attributes, the page's text, and URLs in the first 250,000 characters of the HTML. Not covered: text inside images or canvas, shadow DOM, links built only when clicked, a name split across several elements, and URLs that appear only in scripts past the HTML sample.
+
+### 9. Some bare names in text are skipped on purpose
+
+To avoid reporting sentences as domains, a name in text needs `https://`, `www.`, an email address, or a path when its ending is usually something else ([5.2](02-domain-detection-pipeline.md#before-scoring-is-it-a-domain-at-all)):
+
+```text
+مثال.ایران           ->  not reported (reads as two words)
+https://مثال.ایران   ->  reported
+```
+
+Links are always checked, whatever their ending. A top-level domain created after the release you use is unknown to the text rules until the next update.
+
+### 10. Text is not highlighted in older browsers
+
+Coloring text needs the CSS Custom Highlight API: Chromium 105, Safari 17.2, or Firefox 140. In older versions links are outlined instead, and names in plain text appear only in the popup.
 
 ## Roadmap
 

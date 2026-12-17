@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BookOpen, ExternalLink, Moon, Sun, Monitor } from 'lucide-react';
 import { DEFAULT_SETTINGS, getSettings, saveSettings, type PunyGuardSettings } from '@/lib/storage';
 import { applyTheme } from '@/lib/theme';
+import { HighlightColor } from '@/components/HighlightColor';
 import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
 import { DOCS_URL, openAnalyzer, SITE_URL, REPO_URL } from '@/lib/utils';
@@ -110,6 +111,24 @@ export default function App() {
               aria-label="Toolbar badge"
             />
           </Row>
+
+          <Row
+            title="Highlight finds on the page"
+            description="Color the links and domain names on a page that use non-ASCII characters."
+          >
+            <Switch
+              checked={settings.highlightEnabled}
+              onCheckedChange={(v) => void update('highlightEnabled', v)}
+              aria-label="Highlight finds on the page"
+            />
+          </Row>
+
+          {settings.highlightEnabled && (
+            <HighlightColor
+              color={settings.highlightColor}
+              onApply={(v) => void update('highlightColor', v)}
+            />
+          )}
         </div>
 
         <div className="mt-8 flex flex-wrap gap-2">

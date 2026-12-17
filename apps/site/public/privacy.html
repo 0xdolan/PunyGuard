@@ -136,7 +136,7 @@
       <h1>Privacy Policy</h1>
       <p class="muted">
         PunyGuard browser extension and website (https://0xdolan.github.io/PunyGuard/). Effective
-        date: October 24, 2026.
+        date: December 16, 2026.
       </p>
 
       <h2>Summary</h2>
@@ -150,11 +150,14 @@
       <ul>
         <li>the page's own hostname,</li>
         <li>the hostnames in links, scripts, frames, forms, and images on the page, and</li>
-        <li>the first part of the page's HTML, to find domain names mentioned in text.</li>
+        <li>
+          the page's text and the first part of its HTML, to find domain names mentioned there.
+        </li>
       </ul>
       <p>
-        These hostnames are analyzed in memory by code inside the extension. Page content, URLs, and
-        results are never sent anywhere.
+        These hostnames are analyzed in memory by code inside the extension. If highlighting is on,
+        the extension colors the domain names it found on the page, in your browser only. Page
+        content, URLs, and results are never sent anywhere.
       </p>
 
       <h2>What the extension stores</h2>
@@ -168,7 +171,10 @@
         </thead>
         <tbody>
           <tr>
-            <td>Your settings (on/off, theme, badge, iframe scanning, show safe domains)</td>
+            <td>
+              Your settings (on/off, theme, badge, highlight and its color, iframe scanning, show
+              safe domains)
+            </td>
             <td>
               The browser's extension storage (<code>storage.sync</code>, or
               <code>storage.local</code> where sync is unavailable)

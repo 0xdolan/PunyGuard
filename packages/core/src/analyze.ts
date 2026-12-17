@@ -1,5 +1,6 @@
 import { CONFUSABLE_TO_LATIN, ScriptBit, popcount, scriptBitForCodePoint } from './confusables';
 import { deconstructDomain, normalizeHostname } from './domain';
+import { isKnownTld } from './find';
 import { convertIdn, decodeToUnicode, encodeToAscii, hasAcePrefix } from './idn';
 
 export type ThreatLevel = 'safe' | 'watch' | 'danger';
@@ -172,6 +173,10 @@ export function analyzeHostname(rawHost: string): DomainThreat | null {
   for (let i = 0; i < labelsToScore.length; i++) {
     const unicodeLabel = labelsToScore[i]!;
     const aceLabel = asciiHostname.split('.')[i] ?? unicodeLabel;
+    // A real IDN TLD (`рф`, `ایران`) is run by a registry: it is no sign of a lookalike.
+    if (i === labelsToScore.length - 1 && i > 0 && hasAcePrefix(aceLabel) && isKnownTld(aceLabel)) {
+      continue;
+    }
     const result = scoreLabel(aceLabel.startsWith('xn--') ? aceLabel : unicodeLabel, reasons);
     score += result.score;
     mixedScript = mixedScript || result.mixedScript;

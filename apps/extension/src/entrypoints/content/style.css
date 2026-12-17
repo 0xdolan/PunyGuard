@@ -1,0 +1,10 @@
+/* Custom properties are set on the root element by lib/highlighter.ts. */
+::highlight(punyguard-find) {
+  background-color: var(--punyguard-find-bg, #ffd60a);
+  color: var(--punyguard-find-fg, #000000);
+}
+
+[data-punyguard-find] {
+  outline: 3px solid var(--punyguard-find-bg, #ffd60a) !important;
+  outline-offset: 2px !important;
+}
